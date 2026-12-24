@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>হাজিরা / Attendance</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f5;--cd:#fff;--tx:#10231f;--mu:#5d716c;--bd:#d9e4e1;--pr:#0f766e;--on:#fff;--ok:#15803d;--okb:#dcfce7;--bl:#1d4ed8;--or:#ea580c;--rd:#dc2626;--am:#d97706;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1513;--cd:#13221f;--tx:#e8f2ef;--mu:#9bb0aa;--bd:#25403b;--pr:#2dd4bf;--on:#04201c;--ok:#4ade80;--okb:#14532d;--bl:#60a5fa;--or:#fb923c;--rd:#f87171;--am:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0b1513;--cd:#13221f;--tx:#e8f2ef;--mu:#9bb0aa;--bd:#25403b;--pr:#2dd4bf;--on:#04201c;--ok:#4ade80;--okb:#14532d;--bl:#60a5fa;--or:#fb923c;--rd:#f87171;--am:#fbbf24}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:'Hind Siliguri','Nirmala UI',sans-serif;font-size:16px;padding-bottom:84px}
+.w{max-width:560px;margin:0 auto;padding:12px}
+.top{background:var(--pr);color:var(--on);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.top h1{margin:0 0 8px;font-size:22px}
+.lg{float:right;background:rgba(127,127,127,.3);color:var(--on);padding:4px 12px;border-radius:16px}
+.pill{display:inline-block;color:#fff;font-weight:700;padding:3px 14px;border-radius:20px;margin-right:6px;font-size:15px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px}
+label{font-size:14px;color:var(--mu);display:block;margin:8px 0 4px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--bd);color:var(--tx)}
+.pb{background:var(--pr);color:var(--on);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>button{flex:1}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--cd);border:2px solid var(--bd);padding:11px 12px}
+.chip.on{background:var(--okb);border-color:var(--ok)}
+.sn{color:var(--mu);font-size:14px;min-width:22px}.rl{flex:1;font-size:18px}.rl b{font-size:20px}.pc{font-size:14px;font-weight:700}.ck{min-width:18px;color:var(--ok);font-weight:700}
+.mu{color:var(--mu);font-size:14px}.bad{color:var(--rd)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav button{flex:1;border-radius:0;background:none;padding:14px 4px;color:var(--mu)}.nav .a{color:var(--pr);font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid var(--bd);font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);overflow:auto;z-index:9;padding:12px}
+.ov .card{max-width:560px;margin:0 auto}.ov img{width:100%;border-radius:8px;border:1px solid var(--bd)}
+.x{display:inline-flex;gap:6px;align-items:center;margin:3px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:3px 4px 3px 10px}
+.x button{padding:2px 8px;background:none;color:var(--rd)}
+.d3{display:flex;gap:6px}
+.pg{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:calc(54px + env(safe-area-inset-bottom,0px));padding:4px;background:var(--bg);z-index:6}
+.gr{display:grid;grid-auto-flow:column;gap:4px;height:100%}
+.rb{width:100%;height:100%;padding:0;border-radius:6px;border:1px solid var(--bd);background:var(--cd);font-size:inherit;line-height:1}
+.rb.on{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}
+.all{width:30px;height:30px;padding:0;border-radius:50%;background:none;border:1px solid var(--bd);color:var(--mu);font-size:10px;line-height:1}
+.pbar{position:fixed;left:0;right:0;bottom:0;height:calc(54px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px env(safe-area-inset-bottom,0px);background:var(--cd);border-top:1px solid var(--bd);z-index:7}
+.ov .card{position:relative}
+.cx{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:14px}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const K='hajira_v3';
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+if(!S.rec){try{const o=JSON.parse(localStorage.getItem('hajira_v2'));if(o){S=o;S.pin=null;const n={};for(const d in(o.rec||{}))n[d+'|x@0']=o.rec[d];S.rec=n}}catch(e){}}
+S=Object.assign({pin:null,lang:'bn',dept:'Civil 4th',grp:'A',prefix:'2155',rolls:['21','23','25'],rec:{}},S);
+if(!S.seed1){['21','23','25','26','29','30','31','32','34','36','39','44','45','46','47','50','52','55','58','61','62','63','65','69','75'].forEach(x=>{if(!S.rolls.includes(x))S.rolls.push(x)});S.seed1=1;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+if(!S.seed2){['224705','224708','224736','224747','224764','219348','219355','219374','219386'].forEach(x=>{if(!S.rolls.includes(x))S.rolls.push(x)});S.seed2=1;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+if(!S.seed3){const O=['21','23','25','26','29','30','31','32','34','36','39','44','45','46','47','50','52','55','58','61','62','63','65','69','75','208859','213210','213212','224705','224708','224736','224747','224764','219348','219355','219374','219386','219379','818989','818990'];S.rolls=O.concat(S.rolls.filter(r=>!O.includes(r)));S.seed3=1;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+if(!S.seed4){const O=['21','23','25','26','29','30','31','32','34','36','39','44','45','46','47','50','52','55','58','61','62','63','65','69','75','208859','213210','213212','219348','219355','219374','219386','219379','224705','224708','224736','224747','224764','818989','818990'];S.rolls=O.concat(S.rolls.filter(r=>!O.includes(r)));S.seed4=1;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const L=(b,e)=>S.lang==='en'?e:b;
+const H=v=>btoa(unescape(encodeURIComponent(v+'#hz')));
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fr=r=>r.length>=5?r:S.prefix+r;
+const pad=n=>String(n).padStart(2,'0');
+const td=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fd=d=>{const a=d.split('-');return a[2]+'/'+a[1]+'/'+a[0]};
+const MB=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DB=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],DE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const PT=['1:30','2:15','3:00','3:45','4:30','5:15','6:00','6:45'];
+const SUBJ={cp:['Construction Process-II','MMH'],cad:['Civil CAD-I','MZA'],est:['Estimating & Costing-I','SK'],ww:['Wood Workshop Practice','MAM'],acc:['Accounting','UA'],sur:['Surveying-II','MSA'],hyd:['Hydrology','MNM'],geo:['Geotechnical Engineering','MAH'],x:['General','']};
+const RT={0:[['cp',1,3,'4102'],['cad',4,6,'4101'],['est',7,7,'3207']],1:[['est',1,3,'3109'],['ww',4,4,'3109'],['cp',5,5,'3109'],['acc',6,6,'3109'],['sur',7,7,'3109']],2:[['est',1,1,'3108'],['hyd',2,4,'3108'],['cad',5,5,'3108'],['acc',6,6,'3108'],['geo',7,7,'3108']],3:[['hyd',1,1,'4106'],['geo',2,2,'4106'],['sur',3,3,'4106'],['cp',4,4,'4106'],['ww',5,7,'4102']],4:[['sur',1,3,'4105'],['hyd',4,4,'4105'],['geo',5,7,'4103']]};
+const sn=i=>i==='x'?L('সব বিষয় (নাম ছাড়া)','All subjects (no name)'):SUBJ[i][0];
+const pr_=(a,b)=>'P'+a+(b>a?'–'+b:'')+' ('+PT[a-1]+'–'+PT[b]+')';
+const dow=()=>new Date(D+'T00:00:00').getDay();
+const classes=()=>RT[dow()]||[];
+const defC=()=>{const c=classes()[0];return (c?c[0]:'cp')+'@0'};
+let D=td(),C=defC(),tab='h',ok=false,msg='',rc=null,CV=null,cd=null,cr=false,rs='',bk='';
+const key=()=>D+'|'+C;
+let P=new Set();
+const subjOf=k=>k.split('|')[1].split('@')[0];
+function st(r,sid){const ks=Object.keys(S.rec).filter(k=>!sid||subjOf(k)===sid),c=ks.filter(k=>S.rec[k].includes(r)).length;return{c:c,t:ks.length,p:ks.length?Math.round(c*100/ks.length):null}}
+const cl=p=>p===null?'var(--mu)':p>=75?'var(--ok)':p>=60?'var(--am)':'var(--rd)';
+const cc=p=>p===null?'#64748b':p>=75?'#15803d':p>=60?'#d97706':'#dc2626';
+const dirty=()=>!S.rec[key()]||JSON.stringify([...P].sort())!==JSON.stringify(S.rec[key()].slice().sort());
+const $=id=>document.getElementById(id);
+
+function render(){document.body.style.overflow=ok&&play?'hidden':'';$('app').innerHTML=ok?(play?pl():head()+(tab==='h'?home():tab==='r'?rep():set())+nav()+(rc?ovl():'')):lock()}
+const lg=()=>'<button class="lg" onclick="S.lang=S.lang===\'en\'?\'bn\':\'en\';sv();render()">'+(S.lang==='en'?'বাংলা':'English')+'</button>';
+function head(){return '<div class="top">'+lg()+'<h1>'+L('হাজিরা','Attendance')+'</h1><span class="pill" style="background:var(--bl)">'+E(S.dept)+'</span><span class="pill" style="background:var(--or)">'+L('গ্রুপ ','Group ')+E(S.grp)+'</span></div>'}
+function nav(){return '<div class="nav">'+[['h',L('হাজিরা','Attendance')],['r',L('রিপোর্ট','Report')],['s',L('সেটিংস','Settings')]].map(t=>'<button class="'+(tab===t[0]?'a':'')+'" onclick="tab=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div>'}
+function lock(){
+  const nw=!S.pin;
+  return '<div class="top">'+lg()+'<h1>'+L('হাজিরা','Attendance')+'</h1><span class="pill" style="background:var(--bl)">'+E(S.dept)+'</span><span class="pill" style="background:var(--or)">'+L('গ্রুপ ','Group ')+E(S.grp)+'</span></div><div class="card"><b>'+(nw?L('নতুন ৪ সংখ্যার PIN সেট করুন','Set a new 4-digit PIN'):L('আপনার PIN দিন','Enter your PIN'))+'</b>'+
+  '<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" style="margin-top:8px">'+(nw?'<input id="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="'+L('আবার PIN','Repeat PIN')+'" style="margin-top:8px">':'')+
+  '<div class="bad" style="margin-top:6px">'+msg+'</div><div class="row"><button class="pb" onclick="unl()">'+(nw?L('সেট করুন','Set PIN'):L('প্রবেশ করুন','Enter'))+'</button></div></div>';
+}
+function unl(){
+  const v=$('pin').value;
+  if(!S.pin){if(!/^\d{4}$/.test(v))msg=L('PIN অবশ্যই ৪ সংখ্যার হতে হবে','PIN must be exactly 4 digits');else if(v!==$('pin2').value)msg=L('দুইটা PIN মিলছে না','PINs do not match');else{S.pin=H(v);sv();ok=true;msg=''}}
+  else if(H(v)===S.pin){ok=true;msg=''}else msg=L('ভুল PIN','Wrong PIN');
+  render();
+}
+let play=false;
+const opC=(v,l)=>'<option value="'+v+'"'+(v.split('@')[0]===C.split('@')[0]?' selected':'')+'>'+E(l)+'</option>';
+function home(){
+  const sid=C.split('@')[0],n=S.rolls.length,sd=!dirty(),[y,m,d]=D.split('-').map(Number),Y=new Date().getFullYear(),MO=S.lang==='en'?ME:MB;
+  const op=(a,b,v)=>{let o='';for(let i=a;i<=b;i++)o+='<option value="'+i+'"'+(i===v?' selected':'')+'>'+i+'</option>';return o};
+  const o=Object.keys(SUBJ).filter(i=>i!=='x').map(i=>opC(i+'@0',sn(i))).join('')+opC('x@0',sn('x'));
+  let h='<div class="card"><label style="margin-top:0">'+L('তারিখ (দিন / মাস / বছর)','Date (day / month / year)')+'</label><div class="d3"><select id="dd" onchange="setD()">'+op(1,31,d)+'</select><select id="dm" onchange="setD()">'+MO.map((x,i)=>'<option value="'+(i+1)+'"'+(i+1===m?' selected':'')+'>'+x+'</option>').join('')+'</select><select id="dy" onchange="setD()">'+op(Y-1,Y+1,y)+'</select></div>'+
+  '<div class="mu" style="margin-top:4px">'+(S.lang==='en'?DE:DB)[dow()]+' · '+fd(D)+'</div>'+
+  '<label>'+L('বিষয়','Subject')+'</label><select onchange="setC(this.value)">'+o+'</select>'+
+  '</div>';
+  if(!n)return h+'<div class="card mu">'+L('সেটিংসে গিয়ে রোল যোগ করুন।','Add rolls in Settings.')+'</div>';
+  return h+'<div class="row"><button class="pb" style="font-size:19px;padding:16px" onclick="play=true;render()">'+L('হাজিরা শুরু করুন','Start attendance')+'</button></div>';
+}
+function pl(){
+  const n=S.rolls.length,cols=n>72?4:3,rows=Math.max(1,Math.ceil(n/cols)),rh=(innerHeight-70)/rows,fs=Math.max(10,Math.min(20,rh*.5));
+  return '<div class="pg"><div class="gr" style="grid-template-rows:repeat('+rows+',1fr);grid-template-columns:repeat('+cols+',1fr);font-size:'+fs+'px">'+S.rolls.map(r=>'<button class="rb'+(P.has(r)?' on':'')+'" onclick="tp(\''+r+'\')">'+fr(r)+'</button>').join('')+'</div></div><div class="pbar"><button onclick="play=false;render()">'+L('← ফিরুন','← Back')+'</button><b>'+P.size+' / '+n+'</b><button class="all" onclick="P=P.size===S.rolls.length?new Set():new Set(S.rolls);render()">'+L('সব','All')+'</button><button class="pb" onclick="play=false;make()">'+L('সম্পন্ন','Done')+'</button></div>';
+}
+function tp(r){P.has(r)?P.delete(r):P.add(r);render()}
+function setD(){let y=+$('dy').value,m=+$('dm').value,d=Math.min(+$('dd').value,new Date(y,m,0).getDate());D=y+'-'+pad(m)+'-'+pad(d);C=defC();P=new Set();render()}
+function setC(v){C=v;P=new Set();render()}
+function tg(r){P.has(r)?P.delete(r):P.add(r);render()}
+function save(){S.rec[key()]=[...P].sort();sv()}
+
+function rep(){
+  const all=Object.keys(S.rec),ks=all.filter(k=>!rs||subjOf(k)===rs).sort().reverse();
+  let h='<div class="card"><label style="margin-top:0">'+L('বিষয়','Subject')+'</label><select onchange="rs=this.value;render()"><option value="">'+L('সব বিষয় (মোট)','All subjects (total)')+'</option>'+Object.keys(SUBJ).filter(i=>i!=='x'||all.some(k=>subjOf(k)==='x')).map(i=>'<option value="'+i+'"'+(rs===i?' selected':'')+'>'+sn(i)+'</option>').join('')+'</select><div style="margin-top:8px"><b>'+L('মোট ক্লাস (সেভ করা): ','Total classes saved: ')+ks.length+'</b></div><div class="mu">'+L('গড় = উপস্থিত ক্লাস ÷ মোট ক্লাস','Average = classes present ÷ total classes')+'</div></div>';
+  if(!ks.length)return h;
+  h+='<div class="card"><table><tr><th>'+L('রোল','Roll')+'</th><th>'+L('উপস্থিত','Present')+'</th><th>'+L('গড়','Avg')+'</th></tr>'+S.rolls.map(r=>{const s=st(r,rs);return '<tr><td><b>'+fr(r)+'</b></td><td>'+s.c+'/'+s.t+'</td><td style="min-width:90px"><b style="color:'+cl(s.p)+'">'+s.p+'%</b><div class="bar"><i style="width:'+s.p+'%;background:'+cl(s.p)+'"></i></div></td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><b>'+L('সেভ করা ক্লাসের তালিকা','Saved classes')+'</b><table>'+ks.map(k=>{const p=k.split('|'),a=p[1].split('@');return '<tr><td>'+fd(p[0])+'<div class="mu">'+E(sn(a[0]))+(+a[1]?' · P'+a[1]:'')+'</div></td><td>'+S.rec[k].length+'/'+S.rolls.length+'</td><td style="text-align:right"><button onclick="openK(\''+k+'\')">'+L('খুলুন','Open')+'</button> <button class="bad" onclick="'+(cd===k?'delK(\''+k+'\')':'cd=\''+k+'\';render()')+'">'+(cd===k?L('নিশ্চিত?','Sure?'):L('মুছুন','Delete'))+'</button></td></tr>'}).join('')+'</table></div>';
+  return h;
+}
+function openK(k){const p=k.split('|');D=p[0];C=p[1];P=new Set(S.rec[k]);tab='h';render()}
+function delK(k){delete S.rec[k];if(key()===k)P=new Set();cd=null;sv();render()}
+
+function set(){
+  let h='<div class="card"><b>'+L('ক্লাস ও গ্রুপ','Class & group')+'</b><label>'+L('ডিপার্টমেন্ট / সেমিস্টার (যেমন Civil 4th)','Department / semester (e.g. Civil 4th)')+'</label><input id="sd" value="'+E(S.dept)+'"><label>'+L('গ্রুপ (যেমন A)','Group (e.g. A)')+'</label><input id="sg" value="'+E(S.grp)+'"><label>'+L('রোলের শুরু (প্রথম ৪ সংখ্যা)','Roll prefix (first 4 digits)')+'</label><input id="sp" value="'+E(S.prefix)+'" inputmode="numeric"><div class="row"><button class="pb" onclick="sset()">'+L('সেভ','Save')+'</button></div></div>';
+  h+='<div class="card"><b>'+L('রোল যোগ করুন','Add rolls')+'</b><label>'+L('শেষের ২ সংখ্যা অথবা পুরো রোল, কমা দিয়ে (যেমন 27, 224705)','Last 2 digits or full roll, comma separated (e.g. 27, 224705)')+'</label><input id="ar" inputmode="numeric" placeholder="27, 28, 30"><div class="row"><button class="pb" onclick="addR()">'+L('যোগ করুন','Add')+'</button></div><div style="margin-top:10px">'+S.rolls.map(r=>'<span class="x">'+fr(r)+'<button onclick="delR(\''+r+'\')">✕</button></span>').join('')+'</div></div>';
+  h+='<div class="card"><b>'+L('PIN বদলান','Change PIN')+'</b><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="'+L('নতুন ৪ সংখ্যার PIN','New 4-digit PIN')+'" style="margin-top:8px"><div class="bad">'+msg+'</div><div class="row"><button class="pb" onclick="cp()">'+L('PIN বদলান','Change PIN')+'</button><button onclick="ok=false;msg=\'\';render()">'+L('লক করুন','Lock')+'</button></div></div>';
+  h+='<div class="card"><b>'+L('অন্য ফোনে ডেটা নেওয়া','Move data to another phone')+'</b><div class="mu">'+L('প্রতিটা ফোনে ডেটা আলাদা থাকে। কোড কপি করে অন্য ফোনে বসালে রোল ও হাজিরা চলে যাবে।','Each phone keeps its own data. Copy the code and paste it on another phone to bring rolls and records.')+'</div><div class="row"><button onclick="bk=btoa(unescape(encodeURIComponent(JSON.stringify({d:S.dept,g:S.grp,p:S.prefix,r:S.rolls,c:S.rec}))));render()">'+L('কোড বানান','Make code')+'</button></div>'+(bk?'<textarea rows="3" readonly onclick="this.select()" style="margin-top:8px">'+bk+'</textarea><div class="row"><button onclick="try{navigator.clipboard.writeText(bk)}catch(e){}">'+L('কপি','Copy')+'</button></div>':'')+'<textarea id="im" rows="3" placeholder="'+L('এখানে কোড বসান','Paste code here')+'" style="margin-top:8px"></textarea><div class="row"><button class="pb" onclick="imp()">'+L('ডেটা যোগ করুন','Import')+'</button></div><div class="bad">'+(msg&&tab==='s'?'':'')+'</div></div>';
+  h+='<div class="card"><b>'+L('সব ডেটা মুছতে চান?','Delete all data?')+'</b><div class="mu">'+L('রোল, হাজিরা, PIN সব যাবে।','Rolls, records and PIN will be erased.')+'</div><div class="row"><button class="bad" onclick="'+(cr?'rst()':'cr=true;render()')+'">'+(cr?L('হ্যাঁ, সব মুছুন','Yes, erase all'):L('সব মুছুন','Erase all'))+'</button></div></div>';
+  return h;
+}
+function sset(){S.dept=$('sd').value.trim()||S.dept;S.grp=$('sg').value.trim()||S.grp;S.prefix=$('sp').value.replace(/\D/g,'')||S.prefix;sv();render()}
+function addR(){$('ar').value.split(/[\s,]+/).map(x=>x.replace(/\D/g,'')).filter(Boolean).map(x=>x.length===S.prefix.length+2&&x.startsWith(S.prefix)?x.slice(S.prefix.length):x).forEach(x=>{if(!S.rolls.includes(x))S.rolls.push(x)});sv();render()}
+function delR(r){S.rolls=S.rolls.filter(x=>x!==r);P.delete(r);sv();render()}
+function cp(){const v=$('np').value;if(!/^\d{4}$/.test(v)){msg=L('PIN অবশ্যই ৪ সংখ্যার হতে হবে','PIN must be exactly 4 digits');render();return}S.pin=H(v);sv();msg=L('PIN বদলেছে ✓','PIN changed ✓');render();msg=''}
+function imp(){try{const o=JSON.parse(decodeURIComponent(escape(atob($('im').value.trim()))));S.dept=o.d||S.dept;S.grp=o.g||S.grp;S.prefix=o.p||S.prefix;(o.r||[]).forEach(x=>{if(!S.rolls.includes(x))S.rolls.push(x)});for(const k in o.c){S.rec[k]=[...new Set((S.rec[k]||[]).concat(o.c[k]))].sort()}sv();P=new Set(S.rec[key()]||[]);tab='h';render()}catch(e){msg=L('কোডটি ঠিক নেই','Invalid code');render();msg=''}}
+function rst(){S={pin:null,lang:S.lang,dept:'Civil 4th',grp:'A',prefix:'2155',rolls:[],rec:{}};try{localStorage.removeItem(K)}catch(e){}P=new Set();ok=false;cr=false;render()}
+
+function ovl(){return '<div class="ov" onclick="rc=null;render()"><div class="card" onclick="event.stopPropagation()"><button class="cx" onclick="rc=null;render()">✕</button><img src="'+rc+'" alt="receipt"><div class="row"><button class="pb" onclick="shr()">'+L('শেয়ার','Share')+'</button><button class="pb" onclick="sav()">'+L('সেভ','Save')+'</button></div><div class="mu" id="sm" style="margin-top:6px"></div></div></div>'}
+const sm=t=>{const e=$('sm');if(e)e.textContent=t};
+function txt(){const sid=C.split('@')[0],pr=S.rolls.filter(r=>P.has(r)),ab=S.rolls.filter(r=>!P.has(r));
+  return S.dept+' · '+L('গ্রুপ ','Group ')+S.grp+'\n'+(sid==='x'?'':sn(sid)+'\n')+fd(D)+'\n\n'+L('উপস্থিত (','Present (')+pr.length+'):\n'+pr.map(r=>fr(r)).join('\n')}
+function shr(){CV.toBlob(async b=>{
+  try{const f=new File([b],'hajira-'+D+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const t=txt();
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const w=window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');if(w)return}catch(e){}
+  sm(L('এই পেজ থেকে শেয়ার আটকে দিচ্ছে। "সেভ" চেপে ছবি সেভ করে WhatsApp-এ পাঠান।','Sharing is blocked here. Tap Save, then send the image from WhatsApp.'));
+},'image/png')}
+function sav(){CV.toBlob(async b=>{
+  const name='hajira-'+D+'-'+C.split('@')[0]+'.png';
+  try{const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:b});sm(L('সেভ হয়েছে ✓','Saved ✓'));return}}catch(e){if(e&&e.code==='declined')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();sm(L('সেভ হয়েছে ✓','Saved ✓'))}
+  catch(e){sm(L('সেভ হয়নি। ছবি চেপে ধরে সেভ করুন বা স্ক্রিনশট নিন।','Could not save. Long-press the image or take a screenshot.'))}
+},'image/png')}
+
+async function make(){
+  save();
+  const F="'Hind Siliguri','Nirmala UI',sans-serif",sid=C.split('@')[0];
+  try{await document.fonts.load('400 28px "Hind Siliguri"');await document.fonts.load('700 28px "Hind Siliguri"')}catch(e){}
+  const pr=S.rolls.filter(r=>P.has(r)),pc=pr.length>20?2:1,CW=230,RH=46,rows=Math.ceil(pr.length/pc)||1,W=640,Ht=346+rows*RH+40;
+  const c=document.createElement('canvas');c.width=W;c.height=Ht;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,Ht);x.fillStyle='#0f766e';x.fillRect(0,0,W,130);
+  x.fillStyle='#fff';x.font='700 52px '+F;x.fillText(L('উপস্থিতি','Attendance'),50,70);
+  x.font='400 30px '+F;x.fillText((S.lang==='en'?DE:DB)[dow()]+' · '+fd(D),50,112);
+  function pill(px,t,col){x.font='700 32px '+F;const w=x.measureText(t).width+44;x.fillStyle=col;x.beginPath();if(x.roundRect)x.roundRect(px,152,w,52,26);else x.rect(px,152,w,52);x.fill();x.fillStyle='#fff';x.fillText(t,px+22,189);return w}
+  const w=pill(50,S.dept,'#1d4ed8');pill(50+w+14,L('গ্রুপ ','Group ')+S.grp,'#ea580c');
+  x.fillStyle='#10231f';x.font='700 40px '+F;if(sid!=='x')x.fillText(sn(sid),50,262);
+  x.fillStyle='#cbd5d1';x.fillRect(50,334,W-100,2);
+  x.font='700 32px '+F;x.fillStyle='#15803d';x.fillText(L('উপস্থিত (','Present (')+pr.length+')',60,320);
+  x.fillStyle='#10231f';
+  pr.forEach((r,i)=>x.fillText(fr(r),60+Math.floor(i/rows)*CW,336+(i%rows)*RH+36));
+  CV=c;rc=c.toDataURL('image/png');P=new Set();render();
+}
+render();
+</script>
+</body>
+</html>
